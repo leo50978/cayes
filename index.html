@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cayes City - Spécialistes en rénovation et réparation de maisons">
+    <title>Cayes City - Transformez votre maison</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#0F172A',
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-in forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'scale-in': 'scaleIn 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(40px)', opacity: 0 },
+                            '100%': { transform: 'translateY(0)', opacity: 1 },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.8)', opacity: 0 },
+                            '100%': { transform: 'scale(1)', opacity: 1 },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --secondary: #0F172A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F8FAFC;
+            color: #334155;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 100%);
+            z-index: 1;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .clip-circle {
+            clip-path: circle(75% at 50% 50%);
+        }
+        
+        .clip-polygon {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        
+        .clip-polygon-reverse {
+            clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        .before-after-container {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .before-image, .after-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .after-image {
+            width: 50%;
+            border-right: 3px solid white;
+        }
+        
+        .slider-handle {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: white;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+        }
+        
+        .slider-handle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            z-index: 1000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .floating-whatsapp:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.25);
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .sticky-header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .map-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .clip-polygon, .clip-polygon-reverse {
+                clip-path: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bouton flottant WhatsApp -->
+    <a href="https://wa.me/1234567890" class="floating-whatsapp" aria-label="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Header Sticky -->
+    <header id="header" class="sticky-header py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-bold text-secondary flex items-center">
+                    <img src="logocayecity.jpeg" width="45px" height="30px" alt="">
+                </a>
+                
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-link">Accueil</a>
+                    <a href="#about" class="nav-link">À propos</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#portfolio" class="nav-link">Réalisations</a>
+                    <a href="#faq" class="nav-link">FAQ</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+                
+                <!-- Bouton CTA -->
+                <div class="flex items-center">
+                    <a href="#contact" class="bg-primary hover:bg-purple-800 text-white font-medium py-2 px-6 rounded-lg transition duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                        Demander un devis
+                    </a>
+                    
+                    <!-- Menu Mobile Toggle -->
+                    <button id="mobile-menu-button" class="md:hidden ml-4 text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-3">
+                <a href="#" class="nav-link">Accueil</a>
+                <a href="#about" class="nav-link">À propos</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#portfolio" class="nav-link">Réalisations</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Hero -->
+    <section class="hero clip-polygon">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-construction-site-overview-1903-large.mp4" type="video/mp4">
+        </video>
+        
+        <div class="hero-content container mx-auto px-4">
+            <div class="max-w-3xl animate-on-scroll">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">Transformez votre maison, vivez comme dans un espace neuf.</h1>
+                <p class="text-xl text-gray-200 mb-10">Cayes City, le meilleur dans son domaine</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="bg-primary hover:bg-purple-800 text-white font-medium py-3 px-8 rounded-lg transition duration-300 text-center shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        Demander un devis gratuit
+                    </a>
+                    <a href="https://wa.me/1234567890" class="bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-8 rounded-lg transition duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        <i class="fab fa-whatsapp"></i> Nous contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Pourquoi nous ? -->
+    <section id="why-us" class="py-20 bg-gray-50 clip-polygon-reverse">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl font-bold mb-4">Pourquoi choisir Cayes City ?</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Notre passion pour la transformation de maisons nous pousse à dépasser vos attentes à chaque projet.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Bloc 1 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg animate-on-scroll">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-tools text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Expertise</h3>
+                    <p class="text-gray-600 mb-4">Spécialistes en restauration de maisons avec plus de 15 ans d'expérience dans le secteur.</p>
+                </div>
+                
+                <!-- Bloc 2 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg animate-on-scroll">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Fiabilité</h3>
+                    <p class="text-gray-600 mb-4">Réparations durables et garanties sur tous nos travaux pour votre tranquillité d'esprit.</p>
+                </div>
+                
+                <!-- Bloc 3 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg animate-on-scroll">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Équipe</h3>
+                    <p class="text-gray-600 mb-4">Ingénieurs et artisans qualifiés qui prennent soin de votre maison comme si c'était la leur.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 animate-on-scroll">
+                <a href="#services" class="inline-block text-primary font-medium hover:text-purple-800 transition duration-300">
+                    Découvrir nos services <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Services -->
+    <section id="services" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl font-bold mb-4">Nos services</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Des solutions complètes pour transformer votre maison en un espace moderne et fonctionnel.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Carte Service 1 -->
+                <div class="service-card animate-on-scroll">
+                    <div class="h-64 bg-gray-200 rounded-t-lg overflow-hidden">
+                        <!-- Placeholder pour image -->
+                        <div class="w-full h-full bg-gradient-to-r from-purple-500 to-indigo-600 flex items-center justify-center">
+                            <span class="text-white text-xl font-bold">Restauration complète</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3">Rénovation complète</h3>
+                        <p class="text-gray-600 mb-6">Transformation totale de votre espace de vie, de la structure aux finitions, pour un résultat neuf et moderne.</p>
+                        <a href="#contact" class="bg-primary hover:bg-purple-800 text-white font-medium py-2 px-6 rounded-lg transition duration-300 inline-block">
+                            Demander un devis
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Carte Service 2 -->
+                <div class="service-card animate-on-scroll">
+                    <div class="h-64 bg-gray-200 rounded-t-lg overflow-hidden">
+                        <!-- Placeholder pour image -->
+                        <div class="w-full h-full bg-gradient-to-r from-teal-500 to-emerald-600 flex items-center justify-center">
+                            <span class="text-white text-xl font-bold">Réparations structurelles</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3">Réparations structurelles</h3>
+                        <p class="text-gray-600 mb-6">Solutions durables pour les problèmes de fondation, murs porteurs et autres éléments structurels critiques.</p>
+                        <a href="#contact" class="bg-primary hover:bg-purple-800 text-white font-medium py-2 px-6 rounded-lg transition duration-300 inline-block">
+                            Demander un devis
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section FAQ -->
+            <div class="mt-20 max-w-3xl mx-auto animate-on-scroll">
+                <h3 class="text-2xl font-bold mb-8 text-center">Questions fréquentes</h3>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <!-- Question 1 -->
+                    <div class="border-b">
+                        <button class="faq-question w-full text-left p-6 font-medium flex justify-between items-center">
+                            <span>Quelle est la durée moyenne d'un projet de rénovation ?</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 hidden">
+                            <p class="text-gray-600">La durée varie en fonction de la taille et de la complexité du projet. Pour une rénovation complète, comptez généralement entre 3 et 6 mois. Nous établissons toujours un calendrier détaillé avant le début des travaux.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div class="border-b">
+                        <button class="faq-question w-full text-left p-6 font-medium flex justify-between items-center">
+                            <span>Proposez-vous des garanties sur vos travaux ?</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 hidden">
+                            <p class="text-gray-600">Oui, tous nos travaux sont garantis. La durée de garantie dépend du type d'intervention : 10 ans pour les éléments structurels, 2 ans pour les finitions et installations techniques.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div class="border-b">
+                        <button class="faq-question w-full text-left p-6 font-medium flex justify-between items-center">
+                            <span>Comment obtenir un devis précis ?</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-answer px-6 pb-6 hidden">
+                            <p class="text-gray-600">Nous proposons une visite gratuite à domicile pour évaluer vos besoins et établir un devis détaillé. Contactez-nous pour prendre rendez-vous avec l'un de nos experts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16 animate-on-scroll">
+                <a href="#contact" class="bg-primary hover:bg-purple-800 text-white font-medium py-3 px-8 rounded-lg transition duration-300 inline-block shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Besoin d'un devis ? Contactez-nous dès maintenant
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Avant/Après -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl font-bold mb-4">Avant & Après</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Découvrez la transformation spectaculaire de maisons que nous avons rénovées.</p>
+            </div>
+            
+            <div class="before-after-container animate-on-scroll">
+                <div class="before-image" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                <div class="after-image" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                <div class="slider-handle"></div>
+            </div>
+            
+            <div class="text-center mt-12 animate-on-scroll">
+                <a href="#portfolio" class="bg-white hover:bg-gray-100 text-primary font-medium py-3 px-8 rounded-lg transition duration-300 inline-block border border-primary shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Voir plus de réalisations
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Réalisations -->
+    <section id="portfolio" class="py-20 clip-polygon">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl font-bold mb-4 text-white">Nos réalisations</h2>
+                <p class="text-xl text-gray-200 max-w-2xl mx-auto">Des projets qui témoignent de notre savoir-faire et de notre engagement qualité.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Projet 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg animate-on-scroll">
+                    <div class="h-64 bg-gray-200">
+                        <!-- Placeholder pour image -->
+                        <div class="w-full h-full bg-gradient-to-r from-amber-500 to-orange-600 flex items-center justify-center">
+                            <span class="text-white text-xl font-bold">Projet Maison Dubois</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Rénovation complète à </h3>
+                        <p class="text-gray-600 mb-4">Transformation d'une maison de 150m² avec réaménagement complet des espaces.</p>
+                        <div class="flex items-center">
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600">5/5</span>
+                        </div>
+                        <p class="mt-3 italic text-gray-600">"Cayes City a transformé notre vieille maison en un espace moderne et lumineux."</p>
+                    </div>
+                </div>
+                
+                <!-- Projet 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg animate-on-scroll">
+                    <div class="h-64 bg-gray-200">
+                        <!-- Placeholder pour image -->
+                        <div class="w-full h-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center">
+                            <span class="text-white text-xl font-bold">Projet Appartement Martin</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Réhabilitation à Lyon</h3>
+                        <p class="text-gray-600 mb-4">Restauration d'un appartement ancien avec conservation des éléments d'origine.</p>
+                        <div class="flex items-center">
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600">4.5/5</span>
+                        </div>
+                        <p class="mt-3 italic text-gray-600">"Un travail d'une qualité exceptionnelle, dans les délais et le budget prévus."</p>
+                    </div>
+                </div>
+                
+                <!-- Projet 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg animate-on-scroll">
+                    <div class="h-64 bg-gray-200">
+                        <!-- Placeholder pour image -->
+                        <div class="w-full h-full bg-gradient-to-r from-rose-500 to-pink-600 flex items-center justify-center">
+                            <span class="text-white text-xl font-bold">Projet Villa Lefevre</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Extension à Marseille</h3>
+                        <p class="text-gray-600 mb-4">Agrandissement et modernisation d'une villa avec création d'une piscine.</p>
+                        <div class="flex items-center">
+                            <div class="flex text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600">5/5</span>
+                        </div>
+                        <p class="mt-3 italic text-gray-600">"L'équipe a su comprendre nos besoins et les traduire en un projet magnifique."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16 animate-on-scroll">
+                <a href="#contact" class="bg-primary hover:bg-purple-800 text-white font-medium py-3 px-8 rounded-lg transition duration-300 inline-block shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Vous voulez une maison comme neuve ? Demandez un devis
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2 animate-on-scroll">
+                    <h2 class="text-4xl font-bold mb-6">À propos de Cayes City</h2>
+                    <p class="text-gray-600 mb-6">Fondée en 2010, Cayes City est devenue une référence dans le domaine de la rénovation et de la réparation résidentielle. Notre mission est de transformer les maisons en espaces de vie exceptionnels, tout en respectant les budgets et les délais.</p>
+                    <p class="text-gray-600 mb-8">Nous croyons en une approche collaborative où le client est impliqué à chaque étape du processus, garantissant un résultat qui dépasse toujours les attentes.</p>
+                    
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="bg-purple-50 rounded-lg p-6 text-center">
+                            <div class="text-3xl font-bold text-primary mb-2">50+</div>
+                            <div class="text-gray-600">Maisons rénovées</div>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-6 text-center">
+                            <div class="text-3xl font-bold text-primary mb-2">15+</div>
+                            <div class="text-gray-600">Experts dans l'équipe</div>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-6 text-center">
+                            <div class="text-3xl font-bold text-primary mb-2">24h</div>
+                            <div class="text-gray-600">Délai de réponse</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="bg-primary hover:bg-purple-800 text-white font-medium py-3 px-8 rounded-lg transition duration-300 inline-block">
+                        Rencontrez notre équipe
+                    </a>
+                </div>
+                
+                <div class="lg:w-1/2 relative animate-on-scroll">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64 mt-8"></div>
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64 mt-8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Témoignages -->
+    <section class="py-20 bg-gray-50 clip-polygon-reverse">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl font-bold mb-4">Ils nous ont fait confiance</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Découvrez ce que nos clients disent de leur expérience avec Cayes City.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto animate-on-scroll">
+                <div class="testimonial-card">
+                    <div class="p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 rounded-full bg-gray-200 mr-4"></div>
+                            <div>
+                                <h3 class="text-xl font-bold">Sophie Dubois</h3>
+                                <div class="flex text-amber-400 mt-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"Cayes City a transformé notre maison de famille datant des années 60 en un espace moderne tout en conservant son charme d'origine. L'équipe a été à l'écoute de nos besoins et le résultat final dépasse nos attentes. Je recommande vivement leurs services !"</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 animate-on-scroll">
+                <a href="#portfolio" class="bg-primary hover:bg-purple-800 text-white font-medium py-3 px-8 rounded-lg transition duration-300 inline-block">
+                    Rejoignez nos clients satisfaits
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Newsletter -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto bg-gradient-to-r from-purple-600 to-indigo-700 rounded-2xl p-10 text-center animate-on-scroll">
+                <h2 class="text-3xl font-bold text-white mb-4">Restez informé</h2>
+                <p class="text-gray-200 mb-8">Inscrivez-vous pour recevoir nos conseils rénovation et nos offres spéciales.</p>
+                
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Votre adresse email" class="flex-grow px-6 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-white">
+                    <button type="submit" class="bg-white text-primary font-medium py-3 px-8 rounded-lg hover:bg-gray-100 transition duration-300 shadow-lg">
+                        S'abonner
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl font-bold mb-4">Contactez-nous</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Prêt à transformer votre maison ? Discutons de votre projet.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Coordonnées -->
+                <div class="animate-on-scroll">
+                    <div class="bg-white rounded-xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6">Nos coordonnées</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Adresse</h4>
+                                    <p class="text-gray-600">123 Avenue des Entrepreneurs, 75000 </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone-alt text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Téléphone</h4>
+                                    <a href="tel:+33123456789" class="text-gray-600 hover:text-primary transition">+509</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Email</h4>
+                                    <a href="mailto:contact@cayescity.fr" class="text-gray-600 hover:text-primary transition">contact@cayescity.fr</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fab fa-whatsapp text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">WhatsApp</h4>
+                                    <a href="https://wa.me/1234567890" class="text-gray-600 hover:text-primary transition">Envoyer un message direct</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-medium mb-4">Horaires d'ouverture</h4>
+                            <p class="text-gray-600">Lundi - Vendredi : 8h00 - 18h00</p>
+                            <p class="text-gray-600">Samedi : 9h00 - 13h00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulaire -->
+                <div class="animate-on-scroll">
+                    <div class="bg-white rounded-xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6">Demandez un devis</h3>
+                        
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Nom complet</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">Téléphone</label>
+                                <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">Type de service</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <option>Sélectionnez un service</option>
+                                    <option>Rénovation complète</option>
+                                    <option>Réparations structurelles</option>
+                                    <option>Aménagement intérieur</option>
+                                    <option>Extension de maison</option>
+                                    <option>Autre projet</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-2">Message</label>
+                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-purple-800 text-white font-medium py-3 px-8 rounded-lg transition duration-300 shadow-lg hover:shadow-xl">
+                                Envoyer la demande
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Carte -->
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="#" class="text-2xl font-bold flex items-center mb-6">
+                        <span class="bg-primary text-white p-2 rounded-lg mr-2">CC</span>
+                        <span>Cayes City</span>
+                    </a>
+                    <p class="text-gray-400 mb-6">Spécialistes en rénovation et réparation de maisons depuis 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Liens rapides</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition">À propos</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-white transition">Réalisations</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Rénovation complète</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Réparations structurelles</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Aménagement intérieur</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Extension de maison</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Restauration de bâtiments</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Contact</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3"></i>
+                            <span>123 Avenue des Entrepreneurs, 75000 </span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-3"></i>
+                            <span>+33 1 23 45 67 89</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3"></i>
+                            <span>contact@cayescity.fr</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; 2025 Cayes City. Tous droits réservés. | <a href="#" class="hover:text-white transition">Mentions légales</a> | <a href="#" class="hover:text-white transition">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Animation au scroll
+        const animateOnScrollElements = document.querySelectorAll('.animate-on-scroll');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animation spécifique avec Anime.js pour certains éléments
+                    if (entry.target.classList.contains('service-card')) {
+                        anime({
+                            targets: entry.target,
+                            translateY: [30, 0],
+                            opacity: [0, 1],
+                            duration: 800,
+                            easing: 'easeOutExpo'
+                        });
+                    }
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateOnScrollElements.forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Header sticky
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // FAQ accordéon
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                // Basculer l'affichage de la réponse
+                answer.classList.toggle('hidden');
+                
+                // Animation de l'icône
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            });
+        });
+        
+        // Slider avant/après
+        const beforeAfterContainer = document.querySelector('.before-after-container');
+        const afterImage = document.querySelector('.after-image');
+        const sliderHandle = document.querySelector('.slider-handle');
+        
+        let isDragging = false;
+        
+        sliderHandle.addEventListener('mousedown', startDrag);
+        sliderHandle.addEventListener('touchstart', startDrag);
+        
+        function startDrag(e) {
+            isDragging = true;
+            window.addEventListener('mousemove', drag);
+            window.addEventListener('touchmove', drag);
+            window.addEventListener('mouseup', stopDrag);
+            window.addEventListener('touchend', stopDrag);
+        }
+        
+        function drag(e) {
+            if (!isDragging) return;
+            
+            let clientX;
+            if (e.type === 'touchmove') {
+                clientX = e.touches[0].clientX;
+            } else {
+                clientX = e.clientX;
+            }
+            
+            const containerRect = beforeAfterContainer.getBoundingClientRect();
+            let pos = ((clientX - containerRect.left) / containerRect.width) * 100;
+            
+            // Limiter entre 0 et 100
+            pos = Math.max(0, Math.min(100, pos));
+            
+            afterImage.style.width = `${pos}%`;
+            sliderHandle.style.left = `${pos}%`;
+        }
+        
+        function stopDrag() {
+            isDragging = false;
+            window.removeEventListener('mousemove', drag);
+            window.removeEventListener('touchmove', drag);
+        }
+        
+        // Animation initiale du hero
+        document.addEventListener('DOMContentLoaded', () => {
+            anime({
+                targets: '.hero-content h1',
+                translateY: [30, 0],
+                opacity: [0, 1],
+                duration: 1000,
+                easing: 'easeOutExpo',
+                delay: 300
+            });
+            
+            anime({
+                targets: '.hero-content p',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                duration: 800,
+                easing: 'easeOutExpo',
+                delay: 600
+            });
+            
+            anime({
+                targets: '.hero-content a',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                duration: 800,
+                easing: 'easeOutExpo',
+                delay: 900,
+                delay: anime.stagger(200)
+            });
+        });
+    </script>
+</body>
+</html>
